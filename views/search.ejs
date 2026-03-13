@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - KeongKomik</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1 class="logo">KeongKomik</h1>
+            <a href="/" class="nav-link">Home</a>
+        </div>
+        <div class="nav-right">
+            <form action="/search" method="GET" style="display: flex; align-items: center;">
+                <input type="text" name="q" placeholder="Search title..." class="search-bar" value="<%= query %>" required>
+            </form>
+            
+            <% if (user) { %>
+                <a href="/upload" class="submit-btn">⬆ Submit</a>
+                <div class="dropdown">
+                    <button class="dropbtn">My Profile ▼</button>
+                    <div class="dropdown-content">
+                        <a href="/my-account">⚙️ My Account</a>
+                        <a href="/my-comics">📚 My Comics</a>
+                        <a href="/logout" style="color: #ff6b6b;">🚪 Logout</a>
+                    </div>
+                </div>
+            <% } else { %>
+                <a href="/login" class="auth-btn">Login</a>
+                <a href="/register" class="auth-btn">Register</a>
+            <% } %>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2 style="color: #73e68c; margin-bottom: 20px; border-bottom: 1px solid #1d3624; padding-bottom: 10px;">
+            Search Results for "<span style="color: #ffffff;"><%= query %></span>"
+        </h2>
+        
+        <div class="comic-grid">
+            <% if (comics && comics.length > 0) { %>
+                
+                <% comics.forEach(comic => { %>
+                    <a href="/comic/<%= comic._id %>" class="comic-card">
+                        <img src="<%= comic.coverImage %>" alt="<%= comic.title %> Cover" class="comic-cover-img">
+                        <p class="comic-title"><%= comic.title %></p>
+                    </a>
+                <% }) %>
+
+            <% } else { %>
+                <p style="color: #8faba1; grid-column: 1 / -1; font-size: 1.1rem;">
+                    No comics found matching that keyword. Try searching for something else!
+                </p>
+            <% } %>
+        </div>
+    </main>
+
+</body>
+</html>

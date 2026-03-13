@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Comic - KeongKomik</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        /* A little extra swamp-green styling specifically for this form */
+        .upload-container {
+            background-color: #122116;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #1d3624;
+            width: 100%;
+            max-width: 500px;
+            margin: 40px auto;
+        }
+        .upload-form input, .upload-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: #0a120c;
+            border: 1px solid #2d5e3b;
+            color: white;
+            border-radius: 5px;
+        }
+        .upload-form textarea { resize: vertical; height: 100px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1 class="logo">KeongKomik</h1>
+            <a href="/" class="nav-link">Home</a>
+        </div>
+        <div class="nav-right">
+            <span style="color: #8faba1;">Logged in as: <%= user.email %></span>
+            <a href="/logout" class="auth-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="upload-container">
+        <h2 style="color: #73e68c; margin-bottom: 20px;">Submit a New Comic</h2>
+        
+        <form class="upload-form" action="/api/upload" method="POST" enctype="multipart/form-data">
+            
+            <label>Comic Title</label>
+            <input type="text" name="title" required placeholder="e.g. The Snail's Journey">
+            
+            <label>Description / Synopsis</label>
+            <textarea name="description" required placeholder="What is this comic about?"></textarea>
+            
+            <label>Genres (Select all that apply)</label>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px; background-color: #0a120c; padding: 15px; border: 1px solid #2d5e3b; border-radius: 5px;">
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Action"> Action</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Comedy"> Comedy</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Fantasy"> Fantasy</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Horror"> Horror</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Romance"> Romance</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Sci-Fi"> Sci-Fi</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Slice of Life"> Slice of Life</label>
+            </div>
+
+            <label>Cover Image (JPG, PNG)</label>
+            <input type="file" name="coverImage" accept="image/*" required>
+
+            <label>Comic Pages (Select multiple JPG or PNG)</label>
+            <input type="file" name="pages" accept="images/*" multiple required>
+            
+            <button type="submit" class="submit-btn" style="width: 100%; margin-top: 10px;">Upload Comic</button>
+        </form>
+    </div>
+
+</body>
+</html>

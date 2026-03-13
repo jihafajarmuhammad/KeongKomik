@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= comic.title %> - KeongKomik</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1 class="logo">KeongKomik</h1>
+            <a href="/" class="nav-link">Home</a>
+        </div>
+        <div class="nav-right">
+            <form action="/search" method="GET" style="display: flex; align-items: center;">
+                <input type="text" name="q" placeholder="Search title" class="search-bar" required>
+                <button type="submit" style="display: none;">Search</button>
+            </form>
+
+            <% if (user) { %>
+                <a href="/upload" class="submit-btn">⬆ Submit</a>
+                <a href="/logout" class="auth-btn">Logout</a>
+            <% } else { %>
+                <a href="/login" class="auth-btn">Login</a>
+                <a href="/register" class="auth-btn">Register</a>
+            <% } %>
+        </div>
+    </nav>
+
+    <main class="reader-container">
+        
+        <div class="comic-info">
+            <h1 style="color: #73e68c; font-size: 2.5rem; margin-bottom: 5px;"><%= comic.title %></h1>
+            <p style="color: #8faba1; font-size: 0.9rem; margin-bottom: 20px;">Uploaded by: <%= uploaderName %></p>
+            <p style="color: #e0ebe2; line-height: 1.6;"><%= comic.description %></p>
+        </div>
+
+        <div class="comic-pages">
+            <% comic.pages.forEach(page => { %>
+                <img src="<%= page %>" alt="Comic Page" class="comic-page-img">
+            <% }) %>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px; padding-bottom: 50px;">
+            <p style="color: #8faba1; margin-bottom: 20px;">End of Chapter</p>
+            <a href="/">
+                <button class="submit-btn">Return to Home</button>
+            </a>
+        </div>
+
+        <div class="comments-container" style="max-width: 800px; margin: 0 auto 60px auto; padding: 25px; background-color: #122116; border: 1px solid #1d3624; border-radius: 8px;">
+            <h3 style="color: #73e68c; border-bottom: 1px solid #1d3624; padding-bottom: 10px; margin-bottom: 20px;">
+                Comments (<%= comments ? comments.length : 0 %>)
+            </h3>
+
+            <% if (user) { %>
+                <form action="/api/comic/<%= comic._id %>/comment" method="POST" style="margin-bottom: 30px;">
+                    <textarea name="text" required placeholder="What did you think of this chapter?" style="width: 100%; height: 100px; padding: 15px; background-color: #0a120c; border: 1px solid #2d5e3b; color: white; border-radius: 5px; resize: vertical; margin-bottom: 10px; font-family: inherit;"></textarea>
+                    <button type="submit" style="background-color: #4da6ff; color: #000; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Post Comment</button>
+                </form>
+            <% } else { %>
+                <div style="background-color: #0a120c; padding: 15px; border-radius: 5px; border: 1px solid #1d3624; text-align: center; margin-bottom: 30px;">
+                    <p style="color: #8faba1; margin: 0;">You must <a href="/login" style="color: #4da6ff; text-decoration: none;">log in</a> to leave a comment.</p>
+                </div>
+            <% } %>
+
+            <div class="comments-list">
+                <% if (comments && comments.length > 0) { %>
+                    <% comments.forEach(comment => { %>
+                        <div style="background-color: #0a120c; padding: 15px; border-radius: 5px; border: 1px solid #1d3624; margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #122116; padding-bottom: 5px;">
+                                <strong style="color: #4da6ff;"><%= comment.username %></strong>
+                                <span style="color: #8faba1; font-size: 0.8rem;">
+                                    <%= comment.createdAt.toLocaleDateString() %>
+                                </span>
+                            </div>
+                            <p style="color: #e0ebe2; margin: 0; line-height: 1.5; white-space: pre-wrap;"><%= comment.text %></p>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <p style="color: #8faba1; text-align: center; font-style: italic;">No comments yet. Be the first to share your thoughts!</p>
+                <% } %>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

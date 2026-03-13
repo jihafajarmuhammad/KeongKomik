@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Comics - KeongKomik</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1 class="logo">KeongKomik</h1>
+            <a href="/" class="nav-link">Home</a>
+        </div>
+        <div class="nav-right">
+            <form action="/search" method="GET" style="display: flex; align-items: center;">
+                <input type="text" name="q" placeholder="Search title" class="search-bar" required>
+                <button type="submit" style="display: none;">Search</button>
+            </form>
+            
+            <a href="/upload" class="submit-btn">⬆ Submit</a>
+            <div class="dropdown">
+                <button class="dropbtn">My Profile ▼</button>
+                <div class="dropdown-content">
+                    <a href="/my-account">⚙️ My Account</a>
+                    <a href="/my-comics">📚 My Comics</a>
+                    <a href="/my-notifications">🔔 My Notifications</a>
+                    <a href="/my-friends">👥 My Friends</a>
+                    <a href="/logout" style="color: #ff6b6b;">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2 style="color: #73e68c; margin-bottom: 20px; border-bottom: 1px solid #1d3624; padding-bottom: 10px;">Manage My Comics</h2>
+        
+        <div class="comic-grid">
+            <% if (comics && comics.length > 0) { %>
+                <% comics.forEach(comic => { %>
+                    <div style="background-color: #122116; border: 1px solid #1d3624; border-radius: 5px; padding: 10px; text-align: center;">
+                        
+                        <a href="/comic/<%= comic._id %>">
+                            <img src="<%= comic.coverImage %>" alt="Cover" class="comic-cover-img" style="height: 200px;">
+                            <p class="comic-title" style="margin-bottom: 15px;"><%= comic.title %></p>
+                        </a>
+                        
+                        <div style="display: flex; gap: 10px; justify-content: center;">
+                            
+                            <a href="/edit/<%= comic._id %>" style="flex: 1">
+                                <button style="background-color: #4da6ff; color: #0a120c; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%;">
+                                    Edit
+                                </button>
+                            </a>
+
+                            <form action="/api/comic/<%= comic._id %>/delete" method="POST" onsubmit="return confirm('Permanently delete this comic?');" style="flex: 1;">
+                                <button type="submit" style="background-color: #ff6b6b; color: #000; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%;">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p style="color: #8faba1; grid-column: 1 / -1;">You haven't uploaded any comics yet!</p>
+            <% } %>
+        </div>
+    </main>
+
+</body>
+</html>

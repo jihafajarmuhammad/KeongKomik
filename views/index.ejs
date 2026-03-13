@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeongKomik - Read Indie Manga & Comics</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1 class="logo">KeongKomik</h1>
+            <a href="#" class="nav-link">About Us</a>
+            <a href="#" class="nav-link">Genres</a>
+            <a href="#" class="nav-link">Updates</a>
+        </div>
+
+        <div class="nav-right">
+            <form action="/search" method="GET" style="display: flex; align-items: center;">
+                <input type="text" name="q" placeholder="Search title" class="search-bar" required>
+                <button type="submit" style="display: none;">Search</button>
+            </form>
+
+            <% if (user) { %>
+                <a href="/upload" class="submit-btn">Submit</a>
+                <div class="dropdown">
+                    <button class="dropbtn" style="display: flex; align-items: center; gap: 8px;">
+                        <% if (user.profilePicture) { %>
+                            <img src="<%= user.profilePicture %>" alt="Profile"
+                                style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover;">
+                            <% } %>
+                                <%= user.username || user.email.split('@')[0] %>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="/my-account">⚙️ My Account</a>
+                        <a href="/my-comics">📚 My Comics</a>
+                        <a href="/my-notifications">🔔 My Notifications</a>
+                        <a href="/my-friends">👥 My Friends</a>
+                        <a href="/logout" style="color: #ff6b6b;">🚪 Logout</a>
+                    </div>
+                </div>
+                <% } else { %>
+                    <a href="/login" class="auth-btn">Login</a>
+                    <a href="/register" class="auth-btn">Register</a>
+                    <% } %>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero-banners">
+            <div class="banner main-banner">
+                <h2>Welcome to KeongKomik</h2>
+                <p>Read independent comics from local creators.</p>
+            </div>
+        </section>
+
+        <section class="updates-section">
+            <h2 class="section-title">Updates</h2>
+
+            <div style="display: flex; gap: 10px; overflow-x: auto; margin-bottom: 25px; padding-bottom: 5px;">
+                <a href="/" class="genre-btn <%= !selectedGenre ? 'active' : '' %>">All</a>
+                <a href="/?genre=Action" class="genre-btn <%= selectedGenre === 'Action' ? 'active' : '' %>">Action</a>
+                <a href="/?genre=Comedy" class="genre-btn <%= selectedGenre === 'Comedy' ? 'active' : '' %>">Comedy</a>
+                <a href="/?genre=Fantasy"
+                    class="genre-btn <%= selectedGenre === 'Fantasy' ? 'active' : '' %>">Fantasy</a>
+                <a href="/?genre=Horror" class="genre-btn <%= selectedGenre === 'Horror' ? 'active' : '' %>">Horror</a>
+                <a href="/?genre=Romance"
+                    class="genre-btn <%= selectedGenre === 'Romance' ? 'active' : '' %>">Romance</a>
+                <a href="/?genre=Sci-Fi" class="genre-btn <%= selectedGenre === 'Sci-Fi' ? 'active' : '' %>">Sci-Fi</a>
+                <a href="/?genre=Slice of Life"
+                    class="genre-btn <%= selectedGenre === 'Slice of Life' ? 'active' : '' %>">Slice of Life</a>
+                <a href="/?genre=Dark" class="genre-btn <%= selectedGenre === 'Dark' ? 'active' : '' %>">Dark</a>
+            </div>
+
+            <div class="comic-grid">
+                <% if (comics && comics.length> 0) { %>
+                    <% comics.forEach(comic=> { %>
+                        <a href="/comic/<%= comic._id %>" class="comic-card">
+                            <img src="<%= comic.coverImage %>" alt="<% comic.title %> Cover" class="comic-cover-img">
+                            <p class="comic-title">
+                                <%= comic.title %>
+                            </p>
+                        </a>
+                        <% }) %>
+                            <% } else { %>
+                                <p style="color: #8faba1; grid-column: 1 / -1; text-align: center; padding: 40px 0;">
+                                    No comics uploaded yet.
+                                </p>
+                                <% } %>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

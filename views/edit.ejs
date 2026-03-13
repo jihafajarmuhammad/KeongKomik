@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit <%= comic.title %> - KeongKomik</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .upload-container {
+            background-color: #122116;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #1d3624;
+            width: 100%;
+            max-width: 500px;
+            margin: 40px auto;
+        }
+        .upload-form input, .upload-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: #0a120c;
+            border: 1px solid #2d5e3b;
+            color: white;
+            border-radius: 5px;
+        }
+        .upload-form textarea { resize: vertical; height: 150px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1 class="logo">KeongKomik</h1>
+            <a href="/" class="nav-link">Home</a>
+            <a href="/my-comics" class="nav-link">My Comics</a>
+        </div>
+        <div class="nav-right">
+            <span style="color: #8faba1;">Logged in as: <%= user.email %></span>
+            <a href="/logout" class="auth-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="upload-container">
+        <h2 style="color: #4da6ff; margin-bottom: 20px;">Edit Comic Details</h2>
+        
+        <form class="upload-form" action="/api/comic/<%= comic._id %>/edit" method="POST">
+            
+            <label>Comic Title</label>
+            <input type="text" name="title" required value="<%= comic.title %>">
+            
+            <label>Description / Synopsis</label>
+            <textarea name="description" required><%= comic.description %></textarea>
+            
+            <button type="submit" class="submit-btn" style="background-color: #4da6ff; width: 100%; margin-top: 10px;">Save Changes</button>
+        </form>
+    </div>
+
+    <form class="upload-form" action="/api/comic/<%= comic._id %>/edit" method="POST" enctype="multipart/form-data">
+            
+            <label>Comic Title</label>
+            <input type="text" name="title" required value="<%= comic.title %>">
+            
+            <label>Description / Synopsis</label>
+            <textarea name="description" required><%= comic.description %></textarea>
+            
+            <label>Genres</label>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px; background-color: #0a120c; padding: 15px; border: 1px solid #2d5e3b; border-radius: 5px;">
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Action" <%= comic.genre && comic.genre.includes('Action') ? 'checked' : '' %>> Action</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Comedy" <%= comic.genre && comic.genre.includes('Comedy') ? 'checked' : '' %>> Comedy</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Fantasy" <%= comic.genre && comic.genre.includes('Fantasy') ? 'checked' : '' %>> Fantasy</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Horror" <%= comic.genre && comic.genre.includes('Horror') ? 'checked' : '' %>> Horror</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Romance" <%= comic.genre && comic.genre.includes('Romance') ? 'checked' : '' %>> Romance</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Sci-Fi" <%= comic.genre && comic.genre.includes('Sci-Fi') ? 'checked' : '' %>> Sci-Fi</label>
+                <label style="color: #8faba1; cursor: pointer;"><input type="checkbox" name="genre" value="Slice of Life" <%= comic.genre && comic.genre.includes('Slice of Life') ? 'checked' : '' %>> Slice of Life</label>
+            </div>
+
+            <label style="color: #ff6b6b;">Select Existing Pages to Delete</label>
+            <div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 15px; margin-bottom: 15px; border: 1px solid #1d3624; padding: 10px; background-color: #0a120c; border-radius: 5px;">
+                <% if (comic.pages && comic.pages.length > 0) { %>
+                    <% comic.pages.forEach((page, index) => { %>
+                        <div style="text-align: center; min-width: 90px;">
+                            <img src="<%= page %>" style="width: 80px; height: 110px; object-fit: cover; border-radius: 3px; border: 1px solid #2d5e3b; margin-bottom: 5px;">
+                            <br>
+                            <label style="cursor: pointer; font-size: 0.85rem; color: #8faba1;">
+                                <input type="checkbox" name="deletePages" value="<%= page %>"> Delete
+                            </label>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <p style="color: #8faba1; font-size: 0.9rem;">No pages found.</p>
+                <% } %>
+            </div>
+
+            <label style="color: #73e68c;">Add New Pages (Optional)</label>
+            <input type="file" name="newPages" accept="image/*" multiple>
+            
+            <button type="submit" class="submit-btn" style="background-color: #4da6ff; width: 100%; margin-top: 20px;">Save Changes</button>
+    </form>
+
+</body>
+</html>

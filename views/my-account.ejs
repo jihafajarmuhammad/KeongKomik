@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - KeongKomik</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .profile-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .profile-pic-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #10b981;
+        }
+
+        .profile-pic-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #10b981;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s;
+        }
+
+        .profile-pic-overlay:hover {
+            transform: scale(1.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 10px 15px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #f8fafc;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #10b981;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #059669;
+        }
+
+        /* Hidden file input */
+        #profilePicture {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <h1 class="logo"><a href="/" style="color: inherit; text-decoration: none;">KeongKomik</a></h1>
+        </div>
+
+        <div class="nav-right">
+            <% if (user) { %>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        <% if (user.profilePicture) { %>
+                            <img src="<%= user.profilePicture %>" alt="Profile"
+                                style="width: 24px; height: 24px; border-radius: 50%; vertical-align: middle; margin-right: 5px; object-fit: cover;">
+                            <% } %>
+                                <%= user.username || user.email.split('@')[0] %>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="/my-account">⚙️ My Account</a>
+                        <a href="/my-comics">📚 My Comics</a>
+                        <a href="/logout" style="color: #ff6b6b;">🚪 Logout</a>
+                    </div>
+                </div>
+                <% } %>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="profile-container">
+            <h2 style="color: #10b981; margin-bottom: 20px;">My Account</h2>
+
+            <form action="/api/profile/update" method="POST" enctype="multipart/form-data">
+
+                <div class="profile-header">
+                    <div class="profile-pic-container">
+                        <img src="<%= profileData.profilePicture %>" alt="Profile Picture" class="profile-pic"
+                            id="preview-image">
+                        <label for="profilePicture" class="profile-pic-overlay" title="Change Profile Picture">
+                            📷
+                        </label>
+                        <input type="file" id="profilePicture" name="profilePicture" accept="image/*"
+                            onchange="previewFile()">
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; color: #f8fafc; font-size: 1.5rem;">
+                            <%= profileData.username || 'Set your username' %>
+                        </h3>
+                        <p style="margin: 5px 0 0 0; color: #94a3b8;">
+                            <%= profileData.email %>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input class="form-input" type="text" id="username" name="username"
+                        value="<%= profileData.username || '' %>" placeholder="Enter a unique username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="bio">Bio</label>
+                    <textarea class="form-textarea" id="bio" name="bio"
+                        placeholder="Tell us about yourself..."><%= profileData.bio || '' %></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Save Changes</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function previewFile() {
+            const preview = document.getElementById('preview-image');
+            const file = document.getElementById('profilePicture').files[0];
+            const reader = new FileReader();
+
+            reader.onloadend = function () {
+                preview.src = reader.result;
+            }
+
+            if (file) {
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = "<%= profileData.profilePicture %>";
+            }
+        }
+    </script>
+</body>
+
+</html>
